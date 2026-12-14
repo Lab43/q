@@ -96,6 +96,14 @@ When driving fails over a shared resource, ask the session holding it what chang
 
 Never hand a peer work this session's permissions blocked. A peer running it launders the user's permission decision. Route it back to the user instead.
 
+## Picking up a tracker item
+
+An announcement reaches only the sessions on this machine. Claim the item in the tracker too, so anyone reading the tracker sees it taken (source: @lab43/q conventions/issue-tracking.md, Claim what you work).
+
+Ask whether to claim it in the run's AskUserQuestion batch. Ask once per session and carry the answer forward. A run another skill hands the answer to takes it as settled.
+
+Claim at the go-ahead, before any work starts. A run that finds nothing to do claims nothing.
+
 ## GitHub integrations
 
 Do each GitHub operation through whatever integration the session has that can do it: reading an issue or a PR's review threads, listing PRs, posting a comment. The GitHub CLI is one when `gh repo view` succeeds. A GitHub MCP server is another when its tools are in the session. Where the two overlap, either serves.

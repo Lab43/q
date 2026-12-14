@@ -30,8 +30,9 @@ Clarify the plan with the user, in conversational mode (see: ${CLAUDE_PLUGIN_ROO
 
 - The ambiguities, plan/codebase conflicts, scope questions, and any spec the plan's work contradicts without scheduling the amendment, as Step 1 surfaced them — when none need the user's attention, state your working assumptions instead. If consequential questions keep accumulating, the plan is underspecified — say so and suggest revising it with `/q:create-plan` before implementing.
 - The review mode, always asked (see: ${CLAUDE_PLUGIN_ROOT}/references/run-contract.md, Review modes): in this run, ship covers every commit (a stacked run's `gh stack` operations included), push, and PR; local commits nothing until the user has reviewed it, each PR's content at that PR's boundary.
+- Whether to claim the items `tracks` names, unless the session already settled it (see: ${CLAUDE_PLUGIN_ROOT}/references/run-contract.md, Picking up a tracker item).
 
-What emerges completes the agreement: the plan, as clarified, authorizes the rest of the run as autonomous.
+What emerges completes the agreement: the plan, as clarified, authorizes the rest of the run as autonomous. Claim the items when claiming was agreed.
 
 ## Step 3: Branch
 
@@ -86,7 +87,6 @@ When a group's last phase lands, finish that PR before starting the next group:
 3. **The local gate**: run it over the PR's uncommitted diff (see: ${CLAUDE_PLUGIN_ROOT}/references/run-contract.md, The local gate); commits land onto the PR's layer.
 4. **Mark the plan completed** — last or only PR: set `status: completed` in the plan doc's frontmatter and commit it (in a stacked run the lower PRs still show `pending`; the flip lands when the whole stack merges). In local mode this flip rides the go-ahead just given. That is a deliberate exception to the gate: the go-ahead already covers this bookkeeping. Don't ask again.
 5. **Open the PR**, so the user can start reviewing while later groups build. Author every PR's title, body, and diff comments per the PR-authoring rules (see: @lab43/q conventions/pull-requests.md).
-
    Single PR: `git push -u origin <plan-name>`, then open the PR (`gh pr create`) per the PR-authoring rules (see: @lab43/q conventions/pull-requests.md, Opening), then post the diff comments.
 
    Stacked: `gh stack submit --auto` pushes the layers built so far and creates the new PR as a draft. GitHub links the stack, runs CI on every layer as if it targeted the default branch, and cascade-merges bottom-up from whichever PR the user merges. `--auto` is required, because the interactive editor the command otherwise opens cannot be driven. It names the PR from the branch and writes no body. Write the title and body with `gh pr edit`, post the diff comments, then take it out of draft with `gh pr ready`, unless the project's PRs open as drafts (see: @lab43/q conventions/pull-requests.md, Draft). Never hand the user a PR marked ready before its body and diff comments are written.
